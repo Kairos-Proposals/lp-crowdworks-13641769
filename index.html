@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案｜サーバー移行プロジェクト - 八道様</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#17233D;
+    --navy-deep:#0E1626;
+    --cream:#F4F0E6;
+    --ember:#E8743B;
+    --mint:#6FBF9E;
+    --slate:#8B96A8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    background:var(--cream);
+    color:var(--navy-deep);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.accent-font{
+    font-family:'Zen Kaku Gothic New',sans-serif;
+  }
+  .en-label{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:var(--navy-deep);
+    color:var(--cream);
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    padding:80px 0 60px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(232,116,59,0.18), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(111,191,158,0.15), transparent 50%);
+  }
+  .rack{
+    position:absolute;
+    right:-60px;
+    top:50%;
+    transform:translateY(-50%);
+    width:380px;
+    opacity:0.5;
+  }
+  .rack-unit{
+    height:34px;
+    margin-bottom:10px;
+    border:1px solid rgba(244,240,230,0.25);
+    border-radius:4px;
+    background:linear-gradient(90deg, rgba(23,35,61,0.3), rgba(244,240,230,0.04));
+    position:relative;
+  }
+  .rack-unit::after{
+    content:"";
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    width:6px;height:6px;border-radius:50%;
+    background:var(--mint);
+    box-shadow:0 0 8px var(--mint);
+  }
+  .rack-unit:nth-child(3n)::after{background:var(--ember);box-shadow:0 0 8px var(--ember);}
+  .hero-inner{
+    position:relative;
+    z-index:2;
+  }
+  .hero-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    color:var(--mint);
+    border:1px solid rgba(111,191,158,0.4);
+    padding:6px 16px;
+    border-radius:30px;
+    margin-bottom:28px;
+  }
+  .hero-tag::before{
+    content:"";
+    width:8px;height:8px;border-radius:50%;
+    background:var(--mint);
+    box-shadow:0 0 10px var(--mint);
+  }
+  .hero h1{
+    font-size:clamp(34px,5.2vw,58px);
+    font-weight:900;
+    line-height:1.4;
+    max-width:720px;
+  }
+  .hero h1 span{
+    color:var(--ember);
+  }
+  .hero p.lead{
+    margin-top:28px;
+    font-size:16px;
+    color:#C7CEDB;
+    max-width:520px;
+  }
+  .hero-meta{
+    margin-top:44px;
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{font-size:13px;color:var(--slate);}
+  .hero-meta strong{
+    display:block;
+    font-size:15px;
+    color:var(--cream);
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    margin-top:4px;
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section{
+    padding:100px 0;
+    position:relative;
+  }
+  .sec-label{
+    font-size:13px;
+    color:var(--ember);
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .sec-label::before{
+    content:"";
+    width:28px;height:2px;
+    background:var(--ember);
+  }
+  h2.sec-title{
+    font-size:clamp(26px,3.4vw,38px);
+    font-weight:900;
+    color:var(--navy-deep);
+    max-width:680px;
+    margin-bottom:20px;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background:var(--navy-deep);
+    color:var(--cream);
+  }
+  .understand .sec-label{color:var(--mint);}
+  .understand .sec-label::before{background:var(--mint);}
+  .understand h2.sec-title{color:var(--cream);}
+  .quote-block{
+    background:rgba(244,240,230,0.04);
+    border-left:3px solid var(--ember);
+    padding:28px 32px;
+    margin:36px 0;
+    font-size:16px;
+    color:#D8DEE9;
+    border-radius:0 8px 8px 0;
+  }
+  .concern-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:40px;
+  }
+  .concern-card{
+    background:rgba(244,240,230,0.03);
+    border:1px solid rgba(244,240,230,0.12);
+    padding:26px 22px;
+    border-radius:10px;
+  }
+  .concern-card .num{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--ember);
+    font-size:13px;
+    letter-spacing:0.1em;
+  }
+  .concern-card h3{
+    font-size:17px;
+    margin:12px 0 10px;
+    color:var(--cream);
+  }
+  .concern-card p{
+    font-size:13.5px;
+    color:#A9B2C3;
+  }
+
+  /* ===== VALUE ===== */
+  .value{
+    background:var(--cream);
+  }
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    margin-top:50px;
+  }
+  .value-card{
+    background:#fff;
+    border-radius:14px;
+    padding:34px 28px;
+    box-shadow:0 10px 30px rgba(23,35,61,0.06);
+    position:relative;
+    overflow:hidden;
+    transition:transform 0.25s ease;
+  }
+  .value-card:hover{transform:translateY(-6px);}
+  .value-card::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;
+    width:100%;height:4px;
+    background:linear-gradient(90deg,var(--ember),var(--mint));
+  }
+  .value-icon{
+    width:48px;height:48px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-deep));
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;
+  }
+  .value-icon span{
+    display:block;
+    width:18px;height:18px;
+    border:2px solid var(--mint);
+    border-radius:4px;
+    position:relative;
+  }
+  .value-icon span::after{
+    content:"";
+    position:absolute;
+    width:8px;height:8px;
+    background:var(--ember);
+    border-radius:2px;
+    top:-6px;left:14px;
+  }
+  .value-card h3{
+    font-size:18px;
+    margin-bottom:10px;
+    color:var(--navy-deep);
+  }
+  .value-card p{
+    font-size:14px;
+    color:#596273;
+  }
+
+  /* ===== PROCESS ===== */
+  .process{
+    background:#fff;
+  }
+  .timeline{
+    margin-top:60px;
+    position:relative;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:28px;
+    top:10px;
+    bottom:10px;
+    width:2px;
+    background:linear-gradient(to bottom,var(--ember),var(--mint));
+  }
+  .t-item{
+    position:relative;
+    padding-left:76px;
+    margin-bottom:46px;
+  }
+  .t-item:last-child{margin-bottom:0;}
+  .t-dot{
+    position:absolute;
+    left:16px;
+    top:2px;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--navy-deep);
+    border:3px solid var(--ember);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .t-item:nth-child(even) .t-dot{border-color:var(--mint);}
+  .t-dot::after{
+    content:"";
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--cream);
+  }
+  .t-date{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    color:var(--ember);
+    letter-spacing:0.08em;
+    margin-bottom:6px;
+  }
+  .t-item:nth-child(even) .t-date{color:var(--mint);}
+  .t-item h3{
+    font-size:18px;
+    color:var(--navy-deep);
+    margin-bottom:8px;
+  }
+  .t-item p{
+    font-size:14px;
+    color:#596273;
+    max-width:560px;
+  }
+  .deadline-banner{
+    margin-top:50px;
+    background:var(--navy-deep);
+    color:var(--cream);
+    padding:24px 30px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .deadline-banner strong{
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    font-size:20px;
+    color:var(--ember);
+  }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background:linear-gradient(160deg,var(--navy) 0%, var(--navy-deep) 60%);
+    color:var(--cream);
+    text-align:center;
+  }
+  .closing::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 50% 0%, rgba(111,191,158,0.12), transparent 60%);
+  }
+  .closing-inner{position:relative;z-index:2;}
+  .closing h2{
+    font-size:clamp(26px,4vw,40px);
+    font-weight:900;
+    margin-bottom:20px;
+  }
+  .closing p{
+    color:#C7CEDB;
+    max-width:520px;
+    margin:0 auto 40px;
+    font-size:15px;
+  }
+  .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--ember);
+    color:#fff;
+    padding:18px 42px;
+    border-radius:50px;
+    font-weight:700;
+    font-size:16px;
+    text-decoration:none;
+    box-shadow:0 10px 30px rgba(232,116,59,0.35);
+    transition:transform 0.2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+  .signature{
+    margin-top:60px;
+    font-size:13px;
+    color:var(--slate);
+    border-top:1px solid rgba(244,240,230,0.12);
+    padding-top:26px;
+  }
+  .signature strong{
+    color:var(--cream);
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    font-size:15px;
+    display:block;
+    margin-bottom:4px;
+  }
+
+  @media (max-width:860px){
+    .concern-grid, .value-grid{grid-template-columns:1fr;}
+    .rack{display:none;}
+    .hero{min-height:auto;padding:120px 0 70px;}
+    .deadline-banner{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="rack">
+    <div class="rack-unit"></div>
+    <div class="rack-unit"></div>
+    <div class="rack-unit"></div>
+    <div class="rack-unit"></div>
+    <div class="rack-unit"></div>
+    <div class="rack-unit"></div>
+    <div class="rack-unit"></div>
+    <div class="rack-unit"></div>
+    <div class="rack-unit"></div>
+    <div class="rack-unit"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-tag en-label">Kairos Proposal</div>
+    <h1>サイトを止めずに、<br>新しい住所へ<span>。</span></h1>
+    <p class="lead">
+      八道様　ご担当のWordPressサイト移行、Kairosにお任せください。<br>
+      同じ提供元内でのサーバー移転だからこそ生まれる落とし穴を踏まえ、<br>
+      表示崩れゼロ・停止時間最小で、12月25日までに確実に移行いたします。
+    </p>
+    <div class="hero-meta">
+      <div>対象案件<strong>HPサーバー移行</strong></div>
+      <div>希望納期<strong>12月25日まで</strong></div>
+      <div>ご提案者<strong>Kairos（Web制作・システム開発チーム）</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="sec-label en-label">Understanding</div>
+    <h2 class="sec-title">「同じ会社だから簡単」とは限らない。<br>それを知っているから、ご提案します。</h2>
+    <div class="quote-block">
+      同一事業者が提供する旧プランから新プランへの移行は、一見シンプルに見えて、
+      実はDB接続設定・PHPバージョン差異・DNS反映タイミングなど、
+      見落とすとサイトダウンに直結する要素が複数潜んでいます。
+      八道様が求めていらっしゃるのは、単なる「引っ越し」ではなく
+      <strong style="color:#fff;">「移行後も今まで通り、何事もなく動き続けること」</strong>だと理解しています。
+    </div>
+    <div class="concern-grid">
+      <div class="concern-card">
+        <div class="num en-label">Point 01</div>
+        <h3>公開中サイトの停止時間</h3>
+        <p>できる限りダウンタイムを発生させず、閲覧者に気づかれない形での切り替えを設計します。</p>
+      </div>
+      <div class="concern-card">
+        <div class="num en-label">Point 02</div>
+        <h3>WordPress特有の調整</h3>
+        <p>DB移行、wp-config設定、パーマリンク、プラグイン互換性まで新環境で動作確認します。</p>
+      </div>
+      <div class="concern-card">
+        <div class="num en-label">Point 03</div>
+        <h3>年末までの確実な納期</h3>
+        <p>12月25日という期日から逆算したスケジュールで、余裕を持って最終確認まで行います。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="value">
+  <div class="wrap">
+    <div class="sec-label en-label">What We Offer</div>
+    <h2 class="sec-title">Kairosがこのプロジェクトで<br>ご提供できること</h2>
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="value-icon"><span></span></div>
+        <h3>移行計画の事前設計</h3>
+        <p>旧環境の構成（PHP／DB／プラグイン）を事前に調査し、新サーバーとの差異を洗い出した上で移行手順を設計します。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><span></span></div>
+        <h3>ファイル・DB完全移行</h3>
+        <p>WordPress本体、テーマ、アップロードファイル、データベースを漏れなく新サーバーへ移設します。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><span></span></div>
+        <h3>DNS・SSL切り替え対応</h3>
+        <p>ドメインの向き先変更、SSL証明書の再設定を行い、常時httpsでの安全な表示を維持します。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><span></span></div>
+        <h3>表示・動作の最終確認</h3>
+        <p>フォーム送信、画像表示、レイアウト崩れなど、公開前にページ単位でチェックリスト確認を行います。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><span></span></div>
+        <h3>移行後のフォロー対応</h3>
+        <p>納品後、一定期間内に不具合が見つかった場合の軽微な調整にも対応し、安心してお引き渡しします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <div class="sec-label en-label">Process</div>
+    <h2 class="sec-title">12月25日納品までの<br>進め方イメージ</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-date">STEP 01</div>
+        <h3>ヒアリング・現状調査</h3>
+        <p>旧サーバーの契約情報、WordPressのバージョン、使用プラグインなどを確認し、移行計画を策定します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-date">STEP 02</div>
+        <h3>新サーバー環境の準備</h3>
+        <p>新プランのサーバー設定（PHPバージョン、ドメイン設定等）を整え、移行の受け皿を構築します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-date">STEP 03</div>
+        <h3>データ移行の実施</h3>
+        <p>ファイル一式とデータベースを新サーバーへ移設。旧サイトは稼働させたまま並行して作業を進めます。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-date">STEP 04</div>
+        <h3>動作確認・調整</h3>
+        <p>新環境でサイトを仮公開し、表示崩れ・機能不全がないか細部まで確認、必要な調整を行います。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-date">STEP 05</div>
+        <h3>本切り替え・納品</h3>
+        <p>DNS切り替えを実施し、正式に新サーバーでの公開へ移行。問題がないことを確認してご納品します。</p>
+      </div>
+    </div>
+    <div class="deadline-banner">
+      <div>全工程を<strong>12月25日</strong>までに完了し、余裕を持ってお引き渡しいたします。</div>
+      <div style="font-size:13px;color:var(--slate);">※ご依頼確定後、早めの着手で安全なスケジュールを確保します</div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap closing-inner">
+    <div class="sec-label en-label" style="justify-content:center;color:var(--mint);">Next Action</div>
+    <h2>まずは、現在のサーバー環境を<br>教えてください。</h2>
+    <p>
+      八道様の現在のご契約内容を拝見した上で、具体的なお見積もりと
+      より詳細なスケジュールをご提示いたします。年末の忙しい時期だからこそ、
+      安心して任せられるパートナーとしてサポートいたします。
+    </p>
+    <a href="#" class="cta-btn">お見積もり・ご相談はこちら →</a>
+    <div class="signature">
+      <strong>Kairos（カイロス）｜Web制作・システム開発チーム</strong>
+      サーバー移行／WordPress構築・保守のご相談、お気軽にお寄せください。
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
